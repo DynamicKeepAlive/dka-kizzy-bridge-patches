@@ -18,7 +18,7 @@ app which video is playing.**
 > **Status: early version.** The patches are small and use only public hooks of the Morphe
 > patches, but they have had limited testing. Please open an issue if something does not work.
 
-## ❓ About
+## About
 
 Android media sessions of the YouTube apps usually carry the video title and channel, but **no
 thumbnail and no video link**. DKA-Kizzy shows what you play as a Discord Rich Presence, and with
@@ -28,7 +28,7 @@ these patches it can show:
 - a **"Watch on YouTube" / "Listen on YouTube Music" button** with the link of the video,
 - the link in the `{{media_url}}` placeholder of its Media RPC.
 
-## 🚀 How to use
+## How to use
 
 1. Install **DKA-Kizzy** (a version with YouTube bridge support) on the same phone and turn **Media RPC** on.
 2. In **Morphe Manager**, add this repository as a patch source. Use the button above, or add this
@@ -38,7 +38,7 @@ these patches it can show:
    - **DKA-Kizzy bridge for YouTube** / **DKA-Kizzy bridge for YouTube Music** from this source.
 4. Install the patched app and play a video.
 
-> ⚠️ **At least one Morphe patch that uses video information must be selected** together with the
+> **At least one Morphe patch that uses video information must be selected** together with the
 > bridge (for example SponsorBlock or Return YouTube Dislike for YouTube, SponsorBlock or
 > Scrobbling for YouTube Music). Morphe only reports the current video when such a patch is applied;
 > without one, the bridge has nothing to send.
@@ -46,7 +46,7 @@ these patches it can show:
 In DKA-Kizzy open **Home → the Media wheel entry** and turn on *YouTube: thumbnail* and, if you want
 the link button, *YouTube: video button*.
 
-## 🔒 What is sent, and where
+## What is sent, and where
 
 Only two values, in a broadcast addressed to the DKA-Kizzy package (`com.dka.kizzy`) **on your own
 phone**. Nothing is sent over the network by these patches.
@@ -59,7 +59,7 @@ phone**. Nothing is sent over the network by these patches.
 Action: `com.dka.kizzy.YOUTUBE_VIDEO`. The broadcast is explicit (it names the receiving app), so
 other apps do not receive it. If DKA-Kizzy is not installed, nothing happens.
 
-## 🔧 How it works
+## How it works
 
 1. The patch adds a small `ContentProvider` (`DkaBridgeProvider`) to the app's manifest, and a
    `<queries>` entry for `com.dka.kizzy` so the app can see it on Android 11 and newer.
@@ -78,7 +78,7 @@ Known limit: Morphe's YouTube hook does not fire when the next video starts in t
 without a video on screen. DKA-Kizzy ignores an id that is older than the current track, so you get
 no thumbnail in that case instead of a wrong one.
 
-## 🧪 Troubleshooting
+## Troubleshooting
 
 - **Nothing happens:** check that a Morphe video-information patch (see above) was selected. With
   `adb logcat -s DkaBridge` the bridge logs `registered with the YouTube add-on API` (or
@@ -92,7 +92,7 @@ no thumbnail in that case instead of a wrong one.
     --es video_id dQw4w9WgXcQ --es package com.google.android.youtube
   ```
 
-## 🩹 Patches list
+## Patches list
 
 <!-- PATCHES_START -->
 > **[v1.0.0](https://github.com/DynamicKeepAlive/dka-kizzy-bridge-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**2 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
@@ -103,7 +103,7 @@ no thumbnail in that case instead of a wrong one.
 | 2 | [**YouTube Music**](PATCHES.md#youtube-music-comgoogleandroidappsyoutubemusic) | 1 | — | [`com.google.android.apps.youtube.music`](https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.music) |
 <!-- PATCHES_END -->
 
-## 🛠️ Build from source
+## Build from source
 
 You need JDK 21 and a GitHub personal access token with `read:packages` (the Morphe patcher library is
 downloaded from GitHub Packages). Add to `~/.gradle/gradle.properties`:
@@ -118,7 +118,7 @@ Then run `./gradlew buildAndroid`. The patch bundle is `patches/build/libs/patch
 Releases are made by [release.yml](.github/workflows/release.yml) (semantic release): commits of type
 `feat:` and `fix:` on `dev` create pre-releases, and merging `dev` into `main` creates a stable release.
 
-## 🙏 Credits and license
+## Credits and license
 
 - Built from the [Morphe patches template](https://github.com/MorpheApp/morphe-patches-template) and
   built on the hooks of the [Morphe patches](https://github.com/MorpheApp/morphe-patches).
